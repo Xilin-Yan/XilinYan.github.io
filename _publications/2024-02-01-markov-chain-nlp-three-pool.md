@@ -1,6 +1,7 @@
 ---
 title: "Applying the Markov Chain in Natural Language Processing and Three-Pool Model"
 collection: publications
+published: false
 category: conferences
 permalink: /publication/markov-chain-nlp-three-pool
 excerpt: "A study of Markov chain methods in natural language processing and three-pool modeling."
