@@ -2,6 +2,7 @@
 title: "Mini-App for Mathematical Knowledge Management"
 excerpt: "A mini-app for K–12 students to access mathematical knowledge modules, formulas, models, and test resources."
 collection: portfolio
+order: 5
 ---
 
 This project focused on building a mini-app for **K–12 students** to better organize and access mathematical knowledge.
