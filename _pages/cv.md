@@ -1,103 +1,100 @@
 ---
 layout: archive
-title: "CV"
+title: "Curriculum Vitae"
 permalink: /cv/
 author_profile: true
 redirect_from:
   - /resume
 ---
 
+[Download CV (PDF)]({{ '/files/Xilin_Yan_CV.pdf' | relative_url }}) · [Email](mailto:{{ site.author.email }}) · [Google Scholar]({{ site.author.googlescholar }})
+
 ## Education
 
-**University of California, Berkeley**  
-B.A. in Applied Mathematics  
-Fall 2025–Present  
-MAJOR GPA: 3.85/4.0
+**University of California, Berkeley** · Expected Dec 2027  
+B.A. in Applied Mathematics and B.A. in Data Science  
+Cumulative GPA 3.84/4.00 · Dean’s Honors List
 
-## Selected Publications
+**Research interests** · Multimodal learning, vision-language models, computer vision  
+**Selected coursework** · Machine Learning, Data Structures, Databases, Probability, Numerical Analysis
 
-**MM-NO: Learning Physical Operators from Heterogeneous Data via Cross-Modal Attention Fusion**  
-Nuoya Liu, Jiaming Chu, **Xilin Yan**, Yuqi Li, Szu-Yu Chen, Zeyu Dong, and Chuangguang Yang.  
-Accepted by **IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)**, 2026.
+## Research experience
 
-**CPG: Channel Pruning with DFS Guided Grouping for Efficient Medical Image Segmentation**  
-**Xilin Yan**, Fuyan Zhang, Yuqi Li, Zhen Qiu, Boyuan Zhao, Jiarui Li, Hansheng Zeng, Yihao Chen, and Chuangguang Yang.  
-Accepted by **International Conference on Neural Information Processing (ICONIP)**, 2024.
+**[BEST Lab, UC Berkeley](https://best.berkeley.edu/)**  
+*Undergraduate Research Assistant (URAP), Machine Learning Team* · Aug 2026–Present
 
-**Applying the Markov Chain in Natural Language Processing and Three-Pool Model**  
-Xunyang Wang, **Xilin Yan**, and Yueheng Zhang.  
-Accepted by **International Conference on Mathematical Physics and Computational Simulation (CONF-MPCS)**, 2024.  
-To appear in *Theoretical and Natural Science (TNS)*.
+- Implemented a Bayesian estimator of methane leak location and emission rate from sparse infrared readings in simulation. Tested how errors in the assumed emission rate affect plume reconstruction.
+- Built a closed-loop benchmark for adaptive scanning. Compared detection and false alarms across 192 simulated episodes, pairing each leak scenario with a no-leak control.
+- Rescored the same runs under four rules to test how repeated alarms and multiple reported regions affect policy rankings. Isolated sources of false alarms in controlled simulations.
 
-## Research Experience
+**[Advanced Computational Medicine Laboratory, UNC–Chapel Hill](https://www.acmlab.org/)**  
+*Research Assistant* · May 2026–Present
 
-**Research Assistant & Intern**  
-*Institute of Computing Technology, Chinese Academy of Sciences*  
-Feb 2024–Dec 2025
+- Co-developed four workflows for Alzheimer’s research covering PET-to-MRI registration and SUVR mapping, fMRI signal projection onto the cortex, FreeSurfer reconstruction, and cortical thickness mapping at each surface vertex.
+- Improved the desktop interface for Wanda, an AI assistant for neuroimaging. Added preloading for skill and file browsers, fixed worker readiness checks, wrote regression tests, and surfaced formatting errors.
 
-- Conducted long-term research in scientific machine learning, neural operators, and medical image segmentation.
-- Studied U-Net and U-Net++ architectures and implemented deep learning pipelines in PyTorch.
-- Designed **CPG (Channel Pruning with Grouping)**, a DFS-guided structured pruning method, achieving 95% accuracy on the ISIC dataset with a 30% reduction in computational cost.
-- Co-developed **MM-NO (Multi-Modal Neural Operator)** for learning physical operators from heterogeneous data.
-- Built a dual-branch architecture combining a Fourier Neural Operator backbone for dense field modeling with a Transformer encoder for sparse sensor representations.
-- Evaluated models on Navier–Stokes and Shallow Water PDE benchmarks, achieving up to 28% relative error reduction and strong zero-shot generalization.
+**Institute of Computing Technology, Chinese Academy of Sciences**  
+*Research Assistant, Scientific Machine Learning* · Feb 2024–Jan 2026
 
-**Researcher & Corresponding Author for Research Abstract**  
-*Biomechanics Lab, San José State University*  
-Freshman year
+- Developed a depth-first search method for pruning groups of channels in U-Net and U-Net++. Reduced computation by 30% while maintaining 95% accuracy on the ISIC dataset.
+- Co-developed MM-NO, which uses cross-modal attention to combine dense fields encoded by a Fourier neural operator with sparse sensor readings encoded by a Transformer.
+- Evaluated MM-NO on Navier–Stokes and shallow-water equations. On the 2D Navier–Stokes benchmark, it reduced relative error by about 28% compared with a unimodal Fourier neural operator.
 
-- Analyzed mechanical work and power data to compare traditional and advanced footwear while running.
-- Used SPSS for data analysis and statistical processing.
-- Studied biomechanical systems using differential equations and finite element analysis.
-- Simulated biomechanical processes with COMSOL.
-- Wrote a research abstract on the impact of advanced running shoes on biomechanical performance.
+**Biomechanics Laboratory, San José State University**  
+*Research Assistant, Biomechanics* · Jun 2024–Sep 2024
 
-**Learner & Researcher**  
-*Department of Applied Mathematics, Brown University*  
-Freshman year
+- Compared mechanical work and power in traditional and advanced running shoes using SPSS. Modeled force transfer in COMSOL to study lower-limb loading, energy return, and running efficiency.
 
-- Studied statistics and developed graphical models using RStudio.
-- Explored probability theory in optimization and statistical modeling.
-- Simulated the application of MCMC in a three-pool model using MATLAB.
+## Selected publications
 
-## Internship Experience
+{% for paper in site.publications reversed %}
+**[{{ paper.title }}](https://doi.org/{{ paper.doi }})**  
+{{ paper.authors | replace: "Xilin Yan", "**Xilin Yan**" }}. *{{ paper.conference }}*.
+{% endfor %}
 
-**Intern, Investment Banking Department (Medical Group)**  
-*China Everbright Bank, Chongqing Branch*  
-Freshman year
+## Research training
 
-- Evaluated the financial health of medical companies by pricing medical device options with the Black–Scholes model.
-- Used Monte Carlo simulation to predict market performance under different scenarios.
-- Quantified downside risk using Value at Risk (VaR).
-- Produced investment reports and presented industry analysis on China’s healthcare sector.
+**Department of Applied Mathematics, Brown University**  
+*Learner and Researcher* · Dec 2023–Feb 2024
 
-## Selected Projects
+- Built graphical models in RStudio and studied probability in optimization, including gamma-normal transformations and convergence of random variables.
+- Simulated a three-pool model in MATLAB using Markov chain Monte Carlo for my final report.
 
-**Website for Female STEM Competition Resources**  
-Project Leader & Lead Web Developer
+## Industry experience
 
-- Built the front-end interface using Python, JavaScript, and Vue.js.
-- Implemented API-based data interaction for real-time content updates and management.
-- Developed modules for online courses, contest questions, solution summaries, and community communication.
+**Shanghai Pudong Development Bank**  
+*Data Systems Intern* · Jul 2025–Aug 2025
 
-**Mini-App for Mathematical Knowledge Application Management for K–12 Students**  
-Co-Designer & Co-Developer
+- Translated manual procedures for dormant accounts, guarantee appointments, collateral registration, and account risk checks into software requirements.
+- Documented requirements for UnionPay risk reports, MySQL storage, Java and Spring services, web service APIs, authentication, and notifications.
 
-- Designed a mini-app for managing mathematical knowledge modules such as chapter summaries, formulas, geometric models, and test resources.
-- Applied a data matching algorithm to improve querying and formula invocation.
-- Used in support of a computer software copyright registration application.
+**China Everbright Bank, Chongqing Branch**  
+*Investment Banking Intern, Medical Group* · Jul 2024–Aug 2024
 
-## Honors & Awards
+- Used Black–Scholes pricing, Monte Carlo simulation, and value at risk to assess pricing and downside risk for medical device companies.
+- Prepared investment reports and presented an analysis of China’s healthcare sector and centralized procurement policies.
 
-- Silver Award, Kaggle NeurIPS 2024 – Predict New Medicines with BELKA
-- Level 5 Certificate, Majiang International League
-- Complete Certificate, Discover Scuba Diving Program (PADI)
-- “Top Ten Clubs” Award, High School
-- “Excellent Volunteer,” China National Biology Olympiad (CNBO)
-- 3rd Prize, “Exploring the World of Science – Science Experiment Carnival”
-- 2nd Prize, Chongqing Calligraphy Competition
-- Grade 8 Piano Certificate, Chinese Musicians Association
+## Selected project
 
-## Full CV
+**[Predictive Modeling for Portfolio Recommendation](https://github.com/Xilin-Yan/stock-portfolio-selection)**
 
-[Download full CV](/files/Xilin_Yan_CV.pdf)
+- Combined 2017 Compustat fundamentals with 2018 stock prices, transforming 33,269 records into a dataset of 4,305 companies and 2,714 variables.
+- Filtered incomplete and constant variables, imputed missing values, and used principal component analysis to reduce dimensionality.
+- Compared classification and regression models with five-fold cross-validation. Selected a boosted regression model by portfolio profit to propose a 12-stock allocation for a simulated $1 million portfolio.
+
+## Honors and awards
+
+Kaggle Silver Medal · NeurIPS 2024 – Predict New Medicines with BELKA · 89th of 1,946 teams
+
+## Technical skills
+
+- **Languages** · Python, Java, SQL, R, MATLAB, Scheme
+- **Machine learning** · PyTorch, computer vision, model compression, neural operators, Transformers
+- **Math and data** · PDE modeling, optimization, probability, statistical modeling, PCA, cross-validation
+- **Tools** · GitHub, COMSOL, SPSS, RStudio
+
+## Software copyrights
+
+- Computer File Encryption System
+- Computer Firewall Optimization System
+- Applied Mathematics Knowledge Management Software V1.0
