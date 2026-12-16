@@ -16,7 +16,9 @@ I implemented a Bayesian estimator that uses sparse simulated infrared measureme
 
 ## Comparing scanning strategies
 
-I built a closed-loop benchmark in which a policy chooses its next scan based on previous readings. I compared strategies across 192 simulated episodes, pairing each leak scenario with a no-leak control to measure both detection and false alarms.
+I built a closed-loop benchmark to compare how different policies choose the next scan. A raster scan follows a fixed pattern. A Bayesian search uses earlier measurements to guide the sensor. I also evaluated two policies trained with proximal policy optimization (PPO), a reinforcement learning algorithm.
+
+To measure both detection and false alarms, I compared strategies across 192 simulated episodes, pairing each leak scenario with a no-leak control.
 
 ## What counts as a detection?
 
