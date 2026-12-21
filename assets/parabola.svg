@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="346" viewBox="0 0 440 346" role="img" aria-label="Parabola through A, C and D. P projects onto line AD at H. PH is 3.712 units.">
+    <title>Projecting a point on the parabola onto line AD</title>
+    <style>
+      text { font-family: Georgia, serif; font-size: 17px; font-style: italic; fill: #173b36; stroke: #eaf4ec; stroke-width: 4px; paint-order: stroke }
+      .marks circle { fill: #173b36; stroke: #eaf4ec; stroke-width: 1.5px }
+      .moving text, .marks .moving circle { fill: #aa4415 }
+    </style>
+    <rect width="440" height="346" rx="18" fill="#eaf4ec"/>
+    <defs>
+      <pattern id="grid" width="30" height="30" x="1" y="3" patternUnits="userSpaceOnUse">
+        <path d="M30 0 H0 V30" stroke="#c6dbce" fill="none" stroke-width="1"/>
+      </pattern>
+      <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6" fill="#77978a"/>
+      </marker>
+    </defs>
+    <rect width="440" height="346" rx="18" fill="url(#grid)"/>
+    <path d="M19 183 H419 M181 333 V13" stroke="#77978a" stroke-width="1.3" marker-end="url(#arrow)"/>
+    <g class="axes"><text x="416" y="202">x</text><text x="161" y="22">y</text></g>
+    <path d="M151,183 Q226,483 301,33 Z" fill="#8ccbb8" fill-opacity=".21"/>
+    <path d="M115,-4.2 Q211,610.2 307,-4.2" stroke="#006d5a" stroke-width="3.2" fill="none"/>
+    <path d="M31,303 L326.5,7.5" stroke="#456597" stroke-width="2.3"/>
+    <path d="M177.25,156.75 L256,235.5" stroke="#bd511c" stroke-width="3.4"/>
+    <path d="M177.25,156.75 m7 -7 l7 7 -7 7" stroke="#bd511c" stroke-width="1.5" fill="none"/>
+    <g class="marks">
+      <g class=""><circle cx="151" cy="183" r="4"/>
+      <text x="119" y="200">A</text></g>
+      <g class=""><circle cx="271" cy="183" r="4"/>
+      <text x="252" y="174">B</text></g>
+      <g class=""><circle cx="181" cy="273" r="4"/>
+      <text x="161" y="285">C</text></g>
+      <g class=""><circle cx="301" cy="33" r="4"/>
+      <text x="313" y="43">D</text></g>
+      <g class="moving"><circle cx="177.25" cy="156.75" r="5.2"/>
+      <text x="159.25" y="147.75">H</text></g>
+      <g class="moving"><circle cx="256" cy="235.5" r="5.2"/>
+      <text x="267" y="239.5">P</text></g>
+    </g>
+  </svg>
