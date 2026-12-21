@@ -6,6 +6,21 @@ author_profile: true
 ---
 
 {% assign projects = site.portfolio | sort: "order" %}
-{% for post in projects %}
-  {% include archive-single.html %}
+{% for project in projects %}
+  {% if forloop.first %}<h2>Research</h2>{% endif %}
+  {% if project.github and seen_projects != true %}
+    <h2>Selected projects</h2>
+    {% assign seen_projects = true %}
+  {% endif %}
+  <article class="list__item">
+    <h3 class="archive__item-title"><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></h3>
+    <p>{{ project.excerpt | strip_html | escape }}</p>
+    {% if project.github %}
+      <p><a href="{{ project.github }}">GitHub</a>
+        {% if project.paper %} · <a href="{{ project.paper }}">Technical paper (PDF)</a>{% endif %}
+        {% if project.demo %} · <a href="{{ project.demo | relative_url }}">Try the demo</a>{% endif %}
+        {% if project.analysis %} · <a href="{{ project.analysis }}">Full analysis</a>{% endif %}
+      </p>
+    {% endif %}
+  </article>
 {% endfor %}
