@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Applied Math Knowledge Manager</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a parabola, look up 26 middle school math topics, and practice with worked examples.">
+  <!-- English web demo bundled from https://github.com/Xilin-Yan/applied-math-knowledge-manager/tree/294b496cb6a369596ebd687c8da091b2fa86a20c -->
+  <style>
+/* Copyright © Xilin Yan. All rights reserved. */
+:root {
+  --paper: #fcfbf7;
+  --ink: #173b36;
+  --muted: #516a62;
+  --leaf: #006b56;
+  --rule: #d6dfd6;
+  --wash: #eaf4ec;
+  --copper: #aa4415;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+body, h1, h2, figure, p { margin: 0 }
+.wrap { width: min(1100px, 90%); margin: auto }
+a, button, input { color: inherit; font: inherit }
+a { text-decoration: none }
+button, input { accent-color: var(--leaf) }
+button, summary, input[type=range] { cursor: pointer }
+button, input[type=search] { background: white; border: 1px solid #c8d6cd; border-radius: 9px; padding: 12px 18px }
+button:hover:not(:disabled), .result:hover, .groups a:hover, .history:hover { background: var(--wash); border-color: var(--leaf) }
+:focus-visible { outline: 3px solid #cb6627; outline-offset: 3px }
+#content { outline: 0; min-height: calc(100vh - 191px) }
+.skip { position: fixed; top: -70px; left: 16px; background: white; padding: 10px; z-index: 2 }
+.skip:focus { top: 14px }
+header { border-bottom: 1px solid var(--rule) }
+.bar, .brand, nav, .score, .row, footer, .readout, .filters { display: flex; align-items: center }
+.bar, footer, .row, .readout { justify-content: space-between }
+.bar { min-height: 88px; gap: 16px }
+.brand { gap: 12px; font: 600 23px/1 Georgia, serif; letter-spacing: -.75px }
+.brand small { display: block; font: 550 12px/1.45 system-ui, sans-serif; letter-spacing: .55px; margin-top: 3px }
+nav { gap: clamp(22px, 3.8vw, 52px); font-size: 15px; font-weight: 550; color: var(--muted) }
+nav a { padding: 12px 0; border-bottom: 2px solid transparent }
+nav a[aria-current], nav a:hover { color: var(--leaf); border-color: var(--leaf) }
+.score { padding: 8px 15px; border-radius: 30px; gap: 7px; background: #f9ebd5; font-size: 14px; font-weight: 650 }
+.score span:first-child { color: var(--copper); font-size: 19px }
+.hero { display: grid; grid-template-columns: 1fr 46%; align-items: start; gap: 7%; margin: clamp(36px,5vw,68px) 0 52px }
+.eyebrow { text-transform: uppercase; letter-spacing: 1.6px; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: var(--leaf) }
+.dot { background: #d2662f; width: 8px; height: 8px; border-radius: 50% }
+h1, h2, em, i, .formula, .result span { font-family: Georgia, "Times New Roman", serif }
+h1, h2 { font-weight: 500; text-wrap: balance }
+h1 { font-size: clamp(40px, 4.45vw, 61px); letter-spacing: -.043em; line-height: 1.05; margin: 20px 0 22px }
+h1 i { color: var(--leaf) }
+h2 { font-size: clamp(25px,2.6vw,33px); letter-spacing: -.025em; line-height: 1.25 }
+p, li { line-height: 1.6; color: #3f554f; font-size: 17px }
+p em { font-size: 1.08em; white-space: nowrap; color: var(--ink) }
+.prompt { margin-top: 14px; color: var(--ink); font-weight: 600 }
+.choices { margin: 22px 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px }
+.choices button { text-align: left; display: flex; align-items: center; gap: 14px; font: 21px Georgia, serif; min-height: 56px; overflow-wrap: anywhere }
+.choices button span { font: 600 13px system-ui; color: var(--muted) }
+.choices button:disabled { cursor: default; opacity: 1 }
+.right { background: #d7efe0; border-color: #35855f; color: #03563d }
+.wrong { background: #fce5d5; border-color: #be5c36; color: #973207 }
+#feedback p { font-size: 16px; margin-bottom: 12px }
+summary { font-weight: 600; color: var(--leaf) }
+ol { padding-left: 24px }
+li { margin-top: 12px }
+figure { background: var(--wash); border: 1px solid #ccded0; border-radius: 20px; overflow: hidden; box-shadow: 0 5px 0 #e4eee6 }
+#graph svg { width: 100%; display: block }
+#graph text { font: italic 17px Georgia, serif; fill: var(--ink); stroke: var(--wash); stroke-width: 4px; paint-order: stroke }
+.marks circle { fill: var(--ink); stroke: var(--wash); stroke-width: 1.5 }
+#graph .moving text, .moving circle { fill: var(--copper) }
+figcaption { padding: 17px 26px; border-top: 1px solid #cdded1; background: #f5f9f4 }
+.readout { gap: 8px; font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums }
+.readout span { margin-left: 12px; font-weight: 500; color: var(--muted) }
+output { color: var(--copper) }
+#move { width: 100%; height: 24px; margin: 10px 0 0; display: block }
+.below { border-top: 1px solid var(--rule); padding-top: 30px }
+.arrow { font-size: 15px; font-weight: 600; color: var(--leaf) }
+.arrow:hover { text-decoration: underline }
+.groups { display: grid; grid-template-columns: repeat(4,1fr); gap: 3%; margin-top: 22px }
+.groups a { display: flex; align-items: center; gap: 16px; padding: 12px 8px; font-size: 18px; font-weight: 600; border-radius: 10px }
+.symbol { font: italic 30px Georgia, serif; display: grid; place-items: center; background: #e1efe3; width: 58px; height: 58px; border-radius: 50% }
+.groups a:nth-child(2) .symbol { background: #f9e5cf; color: var(--copper) }
+.groups a:nth-child(3) .symbol { background: #dfe9f6; color: #345584; font-style: normal }
+.groups a:nth-child(4) .symbol { background: #f0e7f2; color: #6b4079 }
+.groups small { display: block; font-weight: 450; font-size: 14px; color: var(--muted); margin-top: 3px }
+footer { padding: 22px 0 28px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule); gap: 8px; flex-wrap: wrap }
+footer.wrap { margin-top: 56px }
+.page { margin: 52px auto }
+.narrow { max-width: 720px }
+.narrow .eyebrow, .narrow h2, .narrow .arrow { display: block; margin-top: 26px; margin-bottom: 16px }
+.narrow .note { font-size: 14px; margin: 26px 0 }
+#search { display: block; width: min(600px,100%); padding: 14px 18px; margin: 24px 0 }
+.filters { gap: 10px; flex-wrap: wrap; margin-bottom: 22px }
+.filters button { font-size: 14px; border-radius: 30px; padding: 9px 18px }
+.filters button[aria-pressed=true], .primary { background: var(--ink); color: white }
+.filters button[aria-pressed=true]:hover, .primary:hover:not(:disabled) { background: var(--leaf) }
+.result, .history { border-bottom: 1px solid var(--rule); padding: 20px 10px; gap: 12px }
+.result { display: grid; grid-template-columns: 15% 31% 1fr 24px; align-items: center }
+.result small { color: var(--muted); font-size: 14px }
+.result span { font-size: 20px }
+.formula { background: var(--wash); padding: 24px; margin: 24px 0; border-radius: 12px; font-size: clamp(22px,3vw,32px); text-align: center }
+hr { margin: 32px 0; border: 0; border-top: 1px solid var(--rule) }
+.primary { margin: 14px 0; padding: 15px 24px }
+progress { width: 100%; height: 12px; margin: 12px 0 22px }
+@media (max-width: 900px) {
+  .hero { gap: 4%; margin-bottom: 32px }
+  .groups { grid-template-columns: 1fr 1fr }
+  .choices button { padding: 10px 12px; font-size: 19px; gap: 9px }
+  .brand { font-size: 20px; gap: 9px }
+  .brand small { font-size: 11px }
+  p, li { font-size: 16px }
+}
+@media (max-width: 760px) {
+  .bar { flex-wrap: wrap; padding-top: 16px; gap: 6px }
+  nav { order: 3; width: 100%; justify-content: space-between; font-size: 14px; gap: 0 }
+  .hero { display: flex; flex-direction: column; gap: 0; margin: 28px 0 }
+  .question { display: contents }
+  .hero h1 { font-size: clamp(36px,8vw,48px); margin: 14px 0 }
+  .hero figure { order: 1; width: min(100%,430px); align-self: center; margin: 20px 0 4px }
+  .prompt, .hero .choices, #feedback, #proof { order: 2; width: 100% }
+  .hero .choices { margin: 14px 0 }
+  .choices button { min-height: 51px }
+  figcaption { padding: 11px 17px }
+  .readout { font-size: 14px }
+  .below .row { flex-wrap: wrap; gap: 10px }
+  .groups a { font-size: 16px; padding: 8px 0; gap: 10px }
+  .symbol { width: 42px; height: 42px; font-size: 24px }
+  .groups small { font-size: 13px }
+  .result { grid-template-columns: 1fr 20px; gap: 6px }
+  .result b { grid-area: 1 / 2 / span 3 / 3 }
+  .result span { font-size: 17px }
+  .filters { gap: 6px }
+  .filters button { padding: 8px 12px }
+  .page { margin: 28px auto }
+  .history { padding-inline: 0 }
+  .history strong { white-space: nowrap }
+}
+@media (max-width: 370px) {
+  .groups { grid-template-columns: 1fr }
+  .choices { grid-template-columns: 1fr }
+  nav { font-size: 13px }
+}
+
+  </style>
+</head>
+<body>
+  <a href="#content" class="skip">Skip to content</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="#problem" aria-label="Applied Math Knowledge Manager home">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+        <rect width="42" height="42" fill="#173b36" rx="12"/>
+        <path d="M7 10 Q21 55 35 10 M8 29 L33 14" stroke="#d4f0df" stroke-width="2.2" fill="none"/>
+        <circle cx="28.6" cy="16.6" r="3.2" fill="#ffb26b"/>
+      </svg>
+      <span>Applied Math<small>Knowledge Manager</small></span>
+    </a>
+    <nav aria-label="Study tools">
+      <a href="#problem">Challenge</a><a href="#topics">Topics</a>
+      <a href="#practice">Practice</a><a href="#progress">Progress</a>
+    </nav>
+    <a class="score" href="#progress"><span aria-hidden="true">✦</span> <span id="points"></span></a>
+  </div></header>
+  <main class="wrap" id="content" tabindex="-1">
+    <noscript>Enable JavaScript for the interactive English demo. <a href="https://github.com/Xilin-Yan/applied-math-knowledge-manager/blob/main/docs/original-guide.md">Read the user guide</a>.</noscript>
+  </main>
+  <footer class="wrap"><span>© 2024–2026 Xilin Yan. All rights reserved.</span><span><a href="../portfolio/portfolio-2/">Back to project</a> · <a href="https://github.com/Xilin-Yan/applied-math-knowledge-manager">GitHub</a></span></footer>
+  <!-- topics.js -->
+  <script>
+// Copyright © Xilin Yan. All rights reserved.
+// The topics follow the order of the V1.0 formula index. Answer indices start at zero.
+const topics = [
+  {
+    id: 'real-numbers',
+    group: 'Algebra',
+    title: 'Real Numbers',
+    rule: '|a| = √(a²)',
+    explanation: 'Absolute value measures distance from zero. The opposite of a is −a. For a nonzero number, the reciprocal is 1/a.',
+    example: 'The numbers −6 and 6 are both six units from zero, so |−6| = |6| = 6. The reciprocal of −6 is −1/6.',
+    question: 'What is |−8| − |3|?',
+    choices: ['−11', '−5', '5', '11'],
+    answer: 2,
+    solution: 'The distances from zero are 8 and 3. Subtract them to get 8 − 3 = 5.'
+  },
+  {
+    id: 'polynomials',
+    group: 'Algebra',
+    title: 'Polynomials',
+    rule: 'axⁿ + bxⁿ = (a + b)xⁿ',
+    explanation: 'Like terms have the same variables raised to the same powers. Add their coefficients and keep the variable part unchanged.',
+    example: 'In 4x² + 3x − x², only the squared terms match. Combining them gives 3x² + 3x.',
+    question: 'Simplify 7y² − 2y + 3y² + y.',
+    choices: ['10y² − y', '10y² − 3y', '10y⁴ − y', '9y²'],
+    answer: 0,
+    solution: 'The squared terms give (7 + 3)y². The linear terms give (−2 + 1)y, leaving 10y² − y.'
+  },
+  {
+    id: 'rational-expressions',
+    group: 'Algebra',
+    title: 'Rational Expressions',
+    rule: '(ac)/(bc) = a/b,  b ≠ 0, c ≠ 0',
+    explanation: 'Factor the numerator and denominator before canceling a common factor. Keep every value that makes the original denominator zero out of the domain.',
+    example: 'For x ≠ 3, (x² − 9)/(x − 3) = (x − 3)(x + 3)/(x − 3) = x + 3.',
+    question: 'For x ≠ −2, what does (x² + 5x + 6)/(x + 2) simplify to?',
+    choices: ['x − 3', 'x + 2', 'x + 5', 'x + 3'],
+    answer: 3,
+    solution: 'The numerator factors as (x + 2)(x + 3). Cancel the nonzero factor x + 2 to leave x + 3.'
+  },
+  {
+    id: 'quadratic-equations',
+    group: 'Algebra',
+    title: 'Quadratic Equations',
+    rule: 'x = (−b ± √(b² − 4ac))/(2a)',
+    explanation: 'For ax² + bx + c = 0 with a ≠ 0, the discriminant b² − 4ac tells you how many real roots exist. Positive gives two, zero gives one repeated root, and negative gives none.',
+    example: 'For x² − 5x + 6 = 0, the discriminant is 25 − 24 = 1. The roots are (5 ± 1)/2, or 2 and 3.',
+    question: 'Which pair solves x² − 2x − 8 = 0?',
+    choices: ['−4 and 2', '−2 and 4', '2 and 4', '−1 and 8'],
+    answer: 1,
+    solution: 'Factor the equation as (x + 2)(x − 4) = 0. At least one factor must be zero, so x = −2 or x = 4.'
+  },
+  {
+    id: 'inequalities',
+    group: 'Algebra',
+    title: 'Inequalities',
+    rule: 'a ≤ b  ⇒  −a ≥ −b',
+    explanation: 'Multiplying or dividing both sides by a negative number reverses the inequality. Adding the same number to both sides preserves its direction.',
+    example: 'Divide −2x ≥ 8 by −2 to obtain x ≤ −4. The endpoint −4 makes the two sides equal.',
+    question: 'Solve 5 − 3x ≤ 11.',
+    choices: ['x ≤ −2', 'x ≥ −2', 'x ≤ 2', 'x ≥ 2'],
+    answer: 1,
+    solution: 'Subtract 5 to get −3x ≤ 6. Divide by −3 and reverse the inequality to get x ≥ −2.'
+  },
+  {
+    id: 'linear-functions',
+    group: 'Functions',
+    title: 'Linear Functions',
+    rule: 'y = mx + b',
+    explanation: 'The slope m gives the change in y for each unit increase in x. The graph meets the vertical axis at (0, b).',
+    example: 'A bike rental costs $4 to start and $3 per hour. The total after x hours is 3x + 4 dollars, so two hours cost $10.',
+    question: 'What is the slope of the line through (1, 3) and (4, 9)?',
+    choices: ['1/2', '3', '6', '2'],
+    answer: 3,
+    solution: 'Divide the change in y by the change in x. The slope is (9 − 3)/(4 − 1) = 6/3 = 2.'
+  },
+  {
+    id: 'quadratic-functions',
+    group: 'Functions',
+    title: 'Quadratic Functions',
+    rule: 'y = a(x − h)² + k,  a ≠ 0',
+    explanation: 'The vertex is (h, k) and the axis of symmetry is x = h. A positive a gives a minimum at the vertex. A negative a gives a maximum.',
+    example: 'Write x² − 6x + 11 as (x − 3)² + 2. Its smallest value is 2, attained at x = 3.',
+    question: 'What is the maximum value of y = −2(x + 1)² + 7?',
+    choices: ['7', '−1', '5', '9'],
+    answer: 0,
+    solution: 'The squared term is always nonnegative. Subtracting twice that square gives the largest result when x = −1, so y = 7.'
+  },
+  {
+    id: 'direct-variation',
+    group: 'Functions',
+    title: 'Direct Variation',
+    rule: 'y = kx',
+    explanation: 'Two quantities vary directly when their ratio y/x stays constant for nonzero x. Their graph is a straight line through the origin.',
+    example: 'If 3 meters of ribbon cost $6 at a fixed price per meter, the rate is $2 per meter. Five meters cost $10.',
+    question: 'If y varies directly with x and y = 12 when x = 4, what is y when x = 7?',
+    choices: ['15', '16', '21', '28'],
+    answer: 2,
+    solution: 'The constant of variation is 12/4 = 3. Substitute x = 7 into y = 3x to get 21.'
+  },
+  {
+    id: 'inverse-variation',
+    group: 'Functions',
+    title: 'Inverse Variation',
+    rule: 'y = k/x,  x ≠ 0',
+    explanation: 'When two quantities vary inversely, their product is a fixed nonzero number k. Doubling one quantity halves the other.',
+    example: 'A 120 km trip takes 3 hours at 40 km/h. At 60 km/h the same trip takes 120/60 = 2 hours.',
+    question: 'If xy = 36 and x increases from 4 to 12, what is the new value of y?',
+    choices: ['27', '12', '9', '3'],
+    answer: 3,
+    solution: 'The product stays 36. Substitute x = 12 to get y = 36/12 = 3.'
+  },
+  {
+    id: 'data-analysis',
+    group: 'Statistics',
+    title: 'Data Analysis',
+    rule: 'Mean = sum of values / count',
+    explanation: 'The arithmetic mean shares the total equally across all observations. Recover the total by multiplying the mean by the number of observations.',
+    example: 'The scores 6, 8 and 10 add up to 24. Their mean is 24/3 = 8.',
+    question: 'Four scores have a mean of 9. Three scores are 7, 8 and 10. What is the fourth?',
+    choices: ['9', '11', '12', '13'],
+    answer: 1,
+    solution: 'Four scores averaging 9 total 36. The known scores total 25, so the missing score is 36 − 25 = 11.'
+  },
+  {
+    id: 'angles',
+    group: 'Geometry',
+    title: 'Angles',
+    rule: 'α + β = 180°',
+    explanation: 'Two adjacent angles form a linear pair when their outside rays make a straight line. Their measures then add to 180°.',
+    example: 'A 65° angle and its neighbor on a straight line form a linear pair. The neighbor measures 180° − 65° = 115°.',
+    question: 'One angle in a linear pair measures 128°. What is the other angle?',
+    choices: ['52°', '62°', '128°', '232°'],
+    answer: 0,
+    solution: 'Subtract the known angle from a straight angle. The result is 180° − 128° = 52°.'
+  },
+  {
+    id: 'parallel-lines',
+    group: 'Geometry',
+    title: 'Parallel Lines',
+    rule: 'Alternate interior angles are equal',
+    explanation: 'When a transversal crosses two parallel lines, alternate interior angles sit between the lines on opposite sides of the transversal.',
+    example: 'If one interior angle measures 72°, its alternate interior angle also measures 72°. The interior angle on the same side at the other intersection measures 108°.',
+    question: 'A transversal cuts two parallel lines. One interior angle is 113°. What is its alternate interior angle?',
+    choices: ['23°', '67°', '113°', '157°'],
+    answer: 2,
+    solution: 'The angles lie inside the parallel lines on opposite sides of the transversal. They have the same measure, 113°.'
+  },
+  {
+    id: 'intersecting-lines',
+    group: 'Geometry',
+    title: 'Intersecting Lines',
+    rule: 'Vertical angles are equal',
+    explanation: 'When two lines cross, the opposite angles have equal measures. Each forms a linear pair with the same neighboring angle.',
+    example: 'If one angle measures 38°, the opposite angle is 38°. Each adjacent angle measures 180° − 38° = 142°.',
+    question: 'Vertical angles measure (3x + 5)° and 50°. What is x?',
+    choices: ['5', '10', '15', '45'],
+    answer: 2,
+    solution: 'Set the two angle measures equal. From 3x + 5 = 50, subtract 5 and divide by 3 to obtain x = 15.'
+  },
+  {
+    id: 'triangles',
+    group: 'Geometry',
+    title: 'Triangles',
+    rule: 'A + B + C = 180°',
+    explanation: 'The three interior angles of a triangle in the plane add to a straight angle. Knowing two angles determines the third.',
+    example: 'If two angles measure 55° and 80°, the third measures 180° − 55° − 80° = 45°.',
+    question: 'A triangle has angles of 36° and 72°. What is its third angle?',
+    choices: ['36°', '72°', '90°', '108°'],
+    answer: 1,
+    solution: 'The two given angles total 108°. The remaining angle measures 180° − 108° = 72°.'
+  },
+  {
+    id: 'isosceles-triangles',
+    group: 'Geometry',
+    title: 'Isosceles Triangles',
+    rule: 'Base angle = (180° − apex angle)/2',
+    explanation: 'Equal sides of a triangle face equal angles. In an isosceles triangle, the two angles at the base share the angle sum left after subtracting the apex angle.',
+    example: 'An apex angle of 40° leaves 140° for the two base angles. Each measures 70°.',
+    question: 'The apex angle of an isosceles triangle is 94°. How large is each base angle?',
+    choices: ['86°', '47°', '94°', '43°'],
+    answer: 3,
+    solution: 'Subtract 94° from 180° to leave 86°. Equal base angles split that evenly, giving 43° each.'
+  },
+  {
+    id: 'congruent-triangles',
+    group: 'Geometry',
+    title: 'Congruent Triangles',
+    rule: '△ABC ≅ △DEF  ⇒  AB = DE',
+    explanation: 'Congruent triangles have the same size and shape. The order of the letters tells you which vertices, sides and angles correspond.',
+    example: 'If △ABC ≅ △DEF and BC = 8 cm, then EF = 8 cm because B corresponds to E and C to F.',
+    question: 'If △PQR ≅ △XYZ and PR = 12 cm, which side of △XYZ must be 12 cm?',
+    choices: ['XZ', 'XY', 'YZ', 'All three sides'],
+    answer: 0,
+    solution: 'The first vertices P and X correspond, as do the third vertices R and Z. Therefore PR matches XZ.'
+  },
+  {
+    id: 'right-triangles',
+    group: 'Geometry',
+    title: 'Right Triangles',
+    rule: 'a² + b² = c²',
+    explanation: 'In a right triangle, the hypotenuse c lies opposite the right angle. Its square equals the sum of the squares of the two legs.',
+    example: 'With legs 3 and 4, the hypotenuse has length √(9 + 16) = 5.',
+    question: 'A right triangle has a hypotenuse of 13 cm and one leg of 5 cm. How long is the other leg?',
+    choices: ['8 cm', '12 cm', '14 cm', '18 cm'],
+    answer: 1,
+    solution: 'The missing leg has squared length 13² − 5² = 169 − 25 = 144. Take the positive square root to get 12 cm.'
+  },
+  {
+    id: 'polygons',
+    group: 'Geometry',
+    title: 'Polygons',
+    rule: 'Interior angle sum = (n − 2) × 180°',
+    explanation: 'A simple polygon with n sides can be divided into n − 2 triangles. Each triangle contributes 180° to the total interior angle measure.',
+    example: 'A pentagon can be divided into three triangles. Its interior angles sum to 3 × 180° = 540°.',
+    question: 'What is the sum of the interior angles of a convex octagon?',
+    choices: ['720°', '900°', '1080°', '1440°'],
+    answer: 2,
+    solution: 'An octagon has eight sides. Substitute n = 8 to get (8 − 2) × 180° = 1080°.'
+  },
+  {
+    id: 'parallelograms',
+    group: 'Geometry',
+    title: 'Parallelograms',
+    rule: 'Area = base × perpendicular height',
+    explanation: 'The height measures the shortest distance between the base and the opposite side. A slanted edge may be longer than the height.',
+    example: 'A parallelogram with base 8 cm and perpendicular height 3 cm has area 8 × 3 = 24 cm².',
+    question: 'The base is 9 m, the slanted side is 7 m and the perpendicular height is 4 m. What is the area?',
+    choices: ['18 m²', '28 m²', '63 m²', '36 m²'],
+    answer: 3,
+    solution: 'Multiply the base by its perpendicular height. The area is 9 × 4 = 36 m².'
+  },
+  {
+    id: 'rectangles',
+    group: 'Geometry',
+    title: 'Rectangles',
+    rule: 'Perimeter = 2(length + width)',
+    explanation: 'The boundary of a rectangle contains two copies of the length and two copies of the width. Half its perimeter is the sum of those two dimensions.',
+    example: 'A rectangle measuring 8 m by 5 m has perimeter 2 × (8 + 5) = 26 m.',
+    question: 'A rectangle has a perimeter of 34 cm and a length of 11 cm. What is its width?',
+    choices: ['6 cm', '12 cm', '17 cm', '23 cm'],
+    answer: 0,
+    solution: 'Half the perimeter is 17 cm. Subtract the length to get a width of 17 − 11 = 6 cm.'
+  },
+  {
+    id: 'rhombuses',
+    group: 'Geometry',
+    title: 'Rhombuses',
+    rule: 'Area = d₁d₂/2',
+    explanation: 'The diagonals of a rhombus bisect each other at right angles. The four resulting right triangles together have half the product of the diagonal lengths as their area.',
+    example: 'Diagonals of 6 cm and 8 cm give a rhombus an area of 6 × 8 / 2 = 24 cm².',
+    question: 'A rhombus has diagonals of 10 m and 14 m. What is its area?',
+    choices: ['24 m²', '35 m²', '70 m²', '140 m²'],
+    answer: 2,
+    solution: 'Multiply the two diagonals and divide by two. The area is (10 × 14)/2 = 70 m².'
+  },
+  {
+    id: 'squares',
+    group: 'Geometry',
+    title: 'Squares',
+    rule: 'Diagonal = side × √2',
+    explanation: 'A diagonal cuts a square into two right triangles. Each triangle has two legs of length s, so the diagonal has squared length 2s².',
+    example: 'In a square with sides of 3 cm, the diagonal measures √(3² + 3²) = 3√2 cm.',
+    question: 'A square has a diagonal of 8√2 cm. How long is each side?',
+    choices: ['4 cm', '8 cm', '16 cm', '4√2 cm'],
+    answer: 1,
+    solution: 'Divide the diagonal by √2. The side length is (8√2)/√2 = 8 cm.'
+  },
+  {
+    id: 'circles',
+    group: 'Geometry',
+    title: 'Circles',
+    rule: 'A = πr²,  C = 2πr',
+    explanation: 'The radius r is half the diameter. Area A measures the enclosed region, while circumference C measures the distance around the circle.',
+    example: 'A circle of radius 3 cm has area 9π cm² and circumference 6π cm.',
+    question: 'A circular garden has a diameter of 10 m. What is its area?',
+    choices: ['25π m²', '5π m²', '10π m²', '100π m²'],
+    answer: 0,
+    solution: 'Half the diameter gives a radius of 5 m. The area is π × 5² = 25π m².'
+  },
+  {
+    id: 'similar-figures',
+    group: 'Geometry',
+    title: 'Similar Figures',
+    rule: 'Length factor k  ⇒  area factor k²',
+    explanation: 'Similar figures have equal corresponding angles and proportional side lengths. Scaling each length by k scales both dimensions of area by k.',
+    example: 'Doubling every length of a triangle multiplies its area by 2² = 4. An area of 7 cm² becomes 28 cm².',
+    question: 'Every length of a figure is tripled. If its original area is 5 cm², what is its new area?',
+    choices: ['10 cm²', '15 cm²', '30 cm²', '45 cm²'],
+    answer: 3,
+    solution: 'The length factor is 3, so the area factor is 3² = 9. Multiply 5 cm² by 9 to obtain 45 cm².'
+  },
+  {
+    id: 'trigonometric-functions',
+    group: 'Functions',
+    title: 'Trigonometric Functions',
+    rule: 'sin θ = opposite / hypotenuse',
+    explanation: 'For an acute angle θ in a right triangle, sine compares the opposite leg to the hypotenuse. Cosine uses the adjacent leg over the hypotenuse, and tangent uses the opposite leg over the adjacent leg.',
+    example: 'With opposite leg 3, adjacent leg 4 and hypotenuse 5, the ratios are sin θ = 3/5, cos θ = 4/5 and tan θ = 3/4.',
+    question: 'A right triangle has sides 5, 12 and 13. If θ is opposite the side of length 12, what is sin θ?',
+    choices: ['5/13', '12/13', '12/5', '5/12'],
+    answer: 1,
+    solution: 'The longest side, 13, is the hypotenuse. Divide the opposite leg by it to get sin θ = 12/13.'
+  },
+  {
+    id: 'probability',
+    group: 'Statistics',
+    title: 'Probability',
+    rule: 'P(E) = favorable outcomes / total outcomes',
+    explanation: 'When all outcomes are equally likely, count how many satisfy the event E and divide by the number of possible outcomes.',
+    example: 'A fair six-sided die has three even faces. The probability of an even roll is 3/6 = 1/2.',
+    question: 'A bag contains 3 blue, 2 red and 5 green counters. If each counter is equally likely to be drawn, what is the chance of drawing blue?',
+    choices: ['1/3', '3/7', '3/10', '7/10'],
+    answer: 2,
+    solution: 'There are 3 + 2 + 5 = 10 equally likely counters. Three are blue, so the probability is 3/10.'
+  }
+];
+
+if (typeof module !== 'undefined') module.exports = topics;
+
+  </script>
+  <!-- math.js -->
+  <script>
+// Copyright © Xilin Yan. All rights reserved.
+// The original Grade 9 challenge. AD has equation y = x + 1.
+function projection(x) {
+  const y = x * x - 2 * x - 3;
+  const halfGap = (x + 1 - y) / 2;
+  return {
+    x, y, hx: x - halfGap, hy: y + halfGap,
+    distance: Math.SQRT2 * Math.abs(halfGap)
+  };
+}
+
+const challenge = {
+  id: 'challenge',
+  title: 'The parabola challenge',
+  choices: ['25/4', '25√2/8', '5√2/2', '25/8'],
+  answer: 1,
+  solution: 'The maximum distance is 25√2/8, about 4.419 units, when x = 3/2.'
+};
+
+// Sample without replacement. Pass a deterministic generator in tests.
+function sample(items, count, random = Math.random) {
+  const deck = items.slice();
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  return deck.slice(0, count);
+}
+
+function record(progress, item, choice) {
+  const correct = item.answer === choice;
+  const earned = correct && !progress.solved.includes(item.id);
+  return {
+    solved: earned ? progress.solved.concat(item.id) : progress.solved,
+    attempts: progress.attempts + 1,
+    correct: progress.correct + Number(correct),
+    recent: [{ id: item.id, correct }, ...progress.recent].slice(0, 10)
+  };
+}
+
+if (typeof module !== 'undefined') module.exports = { projection, challenge, sample, record };
+
+  </script>
+  <!-- app.js -->
+  <script>
+// Copyright © Xilin Yan. All rights reserved.
+'use strict';
+const $ = selector => document.querySelector(selector);
+const content = $('#content');
+const storageKey = 'applied-math.progress.v1';
+const items = [challenge, ...topics];
+const lookup = id => items.find(t => t.id === id);
+const blank = () => ({ attempts: 0, correct: 0, solved: [], recent: [] });
+let saved = true;
+let progress = blank();
+try {
+  const parsed = JSON.parse(localStorage.getItem(storageKey));
+  if (parsed && Array.isArray(parsed.solved) && Array.isArray(parsed.recent) &&
+      parsed.solved.every(lookup) && parsed.recent.every(row => lookup(row.id)) &&
+      Number.isSafeInteger(parsed.attempts) && Number.isSafeInteger(parsed.correct)) {
+    progress = parsed;
+  }
+} catch { saved = false; }
+const updatePoints = () => { $('#points').textContent = (10 * progress.solved.length) + ' pts'; };
+function save(value) {
+  progress = value;
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(value));
+    saved = true;
+  } catch { saved = false; }
+  updatePoints();
+}
+const escapeText = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const link = t => t === challenge ? '#problem' : '#topic/' + t.id;
+const groups = ['Algebra', 'Functions', 'Geometry', 'Statistics'];
+let category = 'All';
+let query = '';
+let position = 2.5;
+let round = null;
+
+function graph() {
+  // Both axes use 30 SVG units per graph unit, so PH is perpendicular on screen.
+  const X = x => 181 + 30 * x;
+  const Y = y => 183 - 30 * y;
+  const p = projection(position);
+  const pt = (x, y) => X(x) + ',' + Y(y);
+  const mark = (x, y, label, dx, dy, kind = '') =>
+    `<g class="${kind}"><circle cx="${X(x)}" cy="${Y(y)}" r="${kind ? 5.2 : 4}"/>
+      <text x="${X(x) + dx}" y="${Y(y) + dy}">${label}</text></g>`;
+  // Exact quadratic Bezier representation of y = (x - 1)^2 - 4.
+  return `<svg viewBox="0 0 440 346" role="img" aria-label="Parabola through A, C and D. P projects onto line AD at H. PH is ${p.distance.toFixed(3)} units.">
+    <defs>
+      <pattern id="grid" width="30" height="30" x="1" y="3" patternUnits="userSpaceOnUse">
+        <path d="M30 0 H0 V30" stroke="#c6dbce" fill="none" stroke-width="1"/>
+      </pattern>
+      <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+        <path d="M0 0 L6 3 L0 6" fill="#77978a"/>
+      </marker>
+    </defs>
+    <rect width="440" height="346" fill="url(#grid)"/>
+    <path d="M19 183 H419 M181 333 V13" stroke="#77978a" stroke-width="1.3" marker-end="url(#arrow)"/>
+    <g class="axes"><text x="416" y="202">x</text><text x="161" y="22">y</text></g>
+    <path d="M${pt(-1,0)} Q${pt(1.5,-10)} ${pt(4,5)} Z" fill="#8ccbb8" fill-opacity=".21"/>
+    <path d="M${pt(-2.2,6.24)} Q${pt(1,-14.24)} ${pt(4.2,6.24)}" stroke="#006d5a" stroke-width="3.2" fill="none"/>
+    <path d="M${pt(-5,-4)} L${pt(4.85,5.85)}" stroke="#456597" stroke-width="2.3"/>
+    <path d="M${pt(p.hx,p.hy)} L${pt(p.x,p.y)}" stroke="#bd511c" stroke-width="3.4"/>
+    ${p.distance > 0.65 ? `<path d="M${pt(p.hx,p.hy)} m7 -7 l7 7 -7 7" stroke="#bd511c" stroke-width="1.5" fill="none"/>` : ''}
+    <g class="marks">
+      ${mark(-1,0,'A',-32,17)}
+      ${mark(3,0,'B',-19,-9)}
+      ${mark(0,-3,'C',-20,12)}
+      ${mark(4,5,'D',12,10)}
+      ${mark(p.hx,p.hy,'H',-18,-9,'moving')}
+      ${mark(p.x,p.y,'P',11,position > 2.85 ? 22 : 4,'moving')}
+    </g>
+  </svg>`;
+}
+
+function buttons(item) {
+  return `<div class="choices">${item.choices.map((choice,i) =>
+    `<button data-pick="${i}"><span>${'ABCD'[i]}</span>${escapeText(choice)}</button>`).join('')}</div>
+    <div role="status" id="feedback"></div>`;
+}
+function listen(item, next = '') {
+  const choices = [...document.querySelectorAll('[data-pick]')];
+  choices.forEach((button,i) => button.onclick = () => {
+    const correct = i === item.answer;
+    const earned = correct && !progress.solved.includes(item.id);
+    save(record(progress,item,i));
+    if (round && next) round.picks.push(i);
+    choices.forEach((el,j) => {
+      el.disabled = true;
+      if (j === item.answer) el.className = 'right';
+      else if (j === i) el.className = 'wrong';
+    });
+    $('#feedback').innerHTML = `<p><strong>${correct ? 'Correct!' : 'Answer ' + 'ABCD'[item.answer] + ' is correct.'}${earned ? ' +10 points' : ''}</strong> ${escapeText(item.solution)}</p>${next}`;
+    if (item === challenge) {
+      $('#proof').hidden = false;
+      $('#proof').open = true;
+    }
+    if (next) $('#next').onclick = renderRound;
+  });
+}
+
+function showProblem() {
+  content.innerHTML = `<section class="hero">
+    <div class="question">
+      <div class="eyebrow"><span class="dot"></span> Featured problem <b>·</b> Grade 9</div>
+      <h1>How far can <i>P</i> get<br>from the line?</h1>
+      <p>A parabola passes through <em>A(−1, 0)</em>, <em>C(0, −3)</em> and <em>D(4, 5)</em>. Point <em>P</em> moves along the curve below line <em>AD</em>. The perpendicular from <em>P</em> meets <em>AD</em> at <em>H</em>.</p>
+      <p class="prompt">What is the greatest possible length of <em>PH</em>?</p>
+      ${buttons(challenge)}
+      <details id="proof" hidden>
+        <summary>Worked solution</summary>
+        <ol><li>Substitute A, C and D into y = ax² + bx + c. Then c = −3, a − b = 3 and 4a + b = 2, so a = 1 and b = −2.</li>
+        <li>Line AD has slope 1 and intercept 1. The vertical gap is (x + 1) − (x² − 2x − 3) = 25/4 − (x − 3/2)².</li>
+        <li>AD makes a 45° angle with the horizontal. Divide the vertical gap by √2 to get PH. The squared term vanishes at x = 3/2, giving 25/(4√2) = 25√2/8.</li></ol>
+      </details>
+    </div>
+    <figure>
+      <div id="graph"></div>
+      <figcaption><div class="readout">
+        <label for="move">Move <i>P</i> <span id="xval"></span></label>
+        <output for="move" id="dist"></output>
+      </div><input id="move" type="range" min="-0.95" max="3.95" step="0.05" value="${position}"></figcaption>
+    </figure>
+  </section>
+  <section class="below"><div class="row"><h2>Explore by topic</h2><a href="#topics/All" class="arrow">All ${topics.length} topics ↗</a></div>
+    <div class="groups">${groups.map((g,i) => `<a href="#topics/${g}">
+      <span class="symbol">${['x²','ƒ','△','σ'][i]}</span><span>${g}<small>${topics.filter(t => t.group === g).length} topics</small></span></a>`).join('')}</div>
+  </section>`;
+  const slide = $('#move');
+  function move() {
+    position = slide.valueAsNumber;
+    $('#graph').innerHTML = graph();
+    $('#xval').textContent = 'x = ' + position.toFixed(2);
+    $('#dist').textContent = 'PH = ' + projection(position).distance.toFixed(3);
+  }
+  slide.oninput = move;
+  move();
+  listen(challenge);
+}
+
+function showTopics(group) {
+  if (group === 'All' || groups.includes(group)) {
+    category = group;
+    query = '';
+  }
+  content.innerHTML = `<section class="page">
+    <div class="eyebrow">Formulas &amp; theorems</div><h1>Topic library</h1>
+    <input type="search" id="search" placeholder="Search titles, formulas and examples" aria-label="Search topics">
+    <div class="filters">${['All', ...groups].map(g => `<button>${g}</button>`).join('')}</div>
+    <div id="results"></div></section>`;
+  const filters = [...document.querySelectorAll('.filters button')];
+  function update() {
+    const list = topics.filter(t => (category === 'All' || t.group === category) &&
+      [t.title,t.rule,t.example,t.explanation].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+    filters.forEach(b => b.setAttribute('aria-pressed',String(b.textContent === category)));
+    $('#results').innerHTML = list.map(t => `<a class="result" href="${link(t)}">
+      <small>${t.group}</small><strong>${t.title}${progress.solved.includes(t.id) ? ' ✓' : ''}</strong>
+      <span>${escapeText(t.rule)}</span><b>→</b></a>`).join('') || '<p>No matching topics. Try a different word or category.</p>';
+  }
+  filters.forEach(b => b.onclick = () => { category = b.textContent; update(); });
+  $('#search').value = query;
+  $('#search').oninput = e => { query = e.target.value; update(); };
+  update();
+}
+
+function showTopic(t) {
+  content.innerHTML = `<section class="page narrow">
+    <a href="#topics" class="arrow">← Topic library</a>
+    <div class="eyebrow">${t.group}</div>
+    <h1>${t.title}</h1><div class="formula">${escapeText(t.rule)}</div>
+    <p>${escapeText(t.explanation)}</p><h2>Worked example</h2><p>${escapeText(t.example)}</p>
+    <hr><div class="eyebrow">Quick check</div><h2>${escapeText(t.question)}</h2>
+    ${buttons(t)}<a class="arrow" href="#practice">Try a mixed quiz →</a></section>`;
+  listen(t);
+}
+
+function startRound() {
+  round = { deck: sample(topics,5), picks: [] };
+  renderRound();
+}
+function renderRound() {
+  const { deck, picks } = round;
+  const n = picks.length;
+  if (n === deck.length) {
+    const total = picks.filter((v,i) => deck[i].answer === v).length;
+    content.innerHTML = `<section class="page narrow"><div class="eyebrow">Practice results</div>
+      <h1>${total} out of ${n} correct</h1><p>Open a topic to review its rule and worked example.</p>
+      ${deck.map((t,i) => `<a class="row history" href="${link(t)}">${t.title}<strong>${t.answer === picks[i] ? 'Correct' : 'Review'} →</strong></a>`).join('')}
+      <button class="primary" id="restart">New quiz →</button></section>`;
+    $('#restart').onclick = startRound;
+    return;
+  }
+  const t = deck[n];
+  content.innerHTML = `<section class="page narrow">
+    <div class="eyebrow">Mixed practice · ${n+1} of ${deck.length}</div>
+    <progress value="${n+1}" max="${deck.length}"></progress>
+    <h1>${t.title}</h1><h2>${escapeText(t.question)}</h2>${buttons(t)}</section>`;
+  listen(t, `<button class="primary" id="next">${n+1 === deck.length ? 'View results' : 'Next question'} →</button>`);
+}
+
+function showProgress() {
+  const p = progress;
+  content.innerHTML = `<section class="page narrow"><div class="eyebrow">My progress</div>
+    <h1>${p.solved.length} of ${items.length} solved</h1>
+    <progress value="${p.solved.length}" max="${items.length}"></progress>
+    <p>${p.correct} correct answers in ${p.attempts} attempts. Earn 10 points the first time you solve each question, including the featured challenge.</p>
+    <h2>Recent answers</h2>
+    ${p.recent.map(row => {
+      const t = lookup(row.id);
+      return `<a class="row history" href="${link(t)}">${t.title}<strong>${row.correct ? 'Correct' : 'Review'} →</strong></a>`;
+    }).join('') || '<p><a class="arrow" href="#practice">Take a five-question quiz →</a></p>'}
+    <p class="note">${saved ? 'Your progress stays in this browser.' : 'Storage is unavailable. Your progress lasts until you close or reload this page.'}</p>
+    ${p.attempts ? '<details><summary>Reset progress</summary><p>This clears the demo’s local points and answer history.</p><button id="clear" class="primary">Clear my progress</button></details>' : ''}
+    </section>`;
+  if ($('#clear')) $('#clear').onclick = () => { save(blank()); showProgress(); };
+}
+
+function route() {
+  const [path,id] = location.hash.slice(1).split('/');
+  if (path === 'content') { content.focus(); return; }
+  const active = path === 'topic' ? 'topics' : path || 'problem';
+  document.querySelectorAll('nav a').forEach(a => {
+    if (a.hash === '#' + active) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  const item = topics.find(t => t.id === id);
+  if (path === 'topic' && item) showTopic(item);
+  else if (path === 'topics') showTopics(id);
+  else if (path === 'practice') startRound();
+  else if (path === 'progress') showProgress();
+  else showProblem();
+  window.scrollTo(0,0);
+  content.focus({ preventScroll: true });
+}
+$('.skip').onclick = event => { event.preventDefault(); content.focus(); };
+window.addEventListener('hashchange', route);
+updatePoints();
+route();
+
+  </script>
+</body>
+</html>
