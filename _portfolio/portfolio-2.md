@@ -1,14 +1,24 @@
 ---
-title: "Mini-App for Mathematical Knowledge Management"
-excerpt: "A mini-app for K–12 students to access mathematical knowledge modules, formulas, models, and test resources."
+title: "Applied Math Knowledge Manager"
 collection: portfolio
 order: 5
+github: "https://github.com/Xilin-Yan/applied-math-knowledge-manager"
+demo: "/assets/applied-math.html"
+excerpt: "An interactive parabola challenge, 26 searchable math topics, and short quizzes for middle school students."
 ---
 
-This project focused on building a mini-app for **K–12 students** to better organize and access mathematical knowledge.
+[Try the interactive demo]({{ page.demo | relative_url }}) · [Code on GitHub]({{ page.github }}) · [Original user guide]({{ page.github }}/blob/main/docs/original-guide.md)
 
-I worked as a **Co-Designer** and **Co-Developer** on a system that helps students manage learning resources such as chapter summaries, formulas and theorems, geometric models, mathematical ideas, and test materials.
+## How far can a point get from a line?
 
-The project also introduced a **data matching algorithm** to improve the user experience of data querying and formula invocation. In addition to the technical design, the project was used in support of a **computer software copyright registration** application.
+Move point *P* along a parabola and watch how its perpendicular distance to line *AD* changes. Once you have a guess for the maximum, choose an answer to see how completing the square gives the exact value.
 
-**Tools:** software design, educational technology, data matching, product development
+<a href="{{ page.demo | relative_url }}"><img src="{{ '/assets/parabola.svg' | relative_url }}" width="440" style="display:block;max-width:100%;height:auto;margin:auto;background:#fcfbf7" alt="Try the parabola challenge. The segment PH meets line AD at a right angle."></a>
+
+## From WeChat to the web
+
+I co-designed and co-developed the original WeChat Mini Program to help middle school students look up a rule and practice it. I worked on matching search queries to formulas and learning materials. I hold the [copyright to the original software]({{ page.github }}/blob/main/COPYRIGHT).
+
+The English web edition recreates selected activities in JavaScript. Students can [browse 26 topics]({{ page.demo | relative_url }}#topics/All), read worked examples, and [try a five-question quiz]({{ page.demo | relative_url }}#practice). Progress is saved in the browser when local storage is available.
+
+The [translated Vue archive]({{ page.github }}/blob/main/docs/README.md) documents the original interface and explains which parts of the source listing are available.
